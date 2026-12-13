@@ -14,7 +14,7 @@ use std::os::windows::ffi::{OsStrExt, OsStringExt};
 use std::path::{Path, PathBuf};
 use std::ptr::null_mut;
 use std::sync::OnceLock;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use windows_sys::Win32::Foundation::{
     CloseHandle, GetLastError, ERROR_ACCESS_DENIED, ERROR_CANCELLED, ERROR_SERVICE_DOES_NOT_EXIST, ERROR_SERVICE_SPECIFIC_ERROR,
 };
@@ -156,9 +156,18 @@ pub fn start() -> DpiResult<()> {
     wait_until_running()
 }
 
+/// Servis "çalışıyor" diyene kadar bekler. Başlayan servis "başlıyor" durumundadır; "durdu"ya döndüyse başlatma
+/// başarısız olmuştur ve sürenin dolması beklenmez. Süre, motorun takılı kalmış bir sürücüyü yeniden yüklemesine
+/// (service.rs) yetecek kadardır.
 pub(super) fn wait_until_running() -> DpiResult<()> {
-    if scm::wait_for(SERVICE_NAME, State::Running, Duration::from_secs(10)) {
-        return Ok(());
+    let deadline = Instant::now() + Duration::from_secs(20);
+    loop {
+        match scm::query(SERVICE_NAME).state {
+            State::Running => return Ok(()),
+            State::Stopped | State::Missing => break,
+            _ if Instant::now() >= deadline => break,
+            _ => std::thread::sleep(Duration::from_millis(150)),
+        }
     }
     Err(match stop_reason() {
         Some(code) => DpiError::with("engine-start-failed", code),

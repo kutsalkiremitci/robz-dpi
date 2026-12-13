@@ -261,6 +261,8 @@ export default {
   'engineCode.654': 'An incompatible version of WinDivert is loaded on this computer. Close the program using it and restart the computer.',
   'engineCode.1275': 'A security program blocked the driver. Add an exception for Robz DPI in your antivirus.',
   'engineCode.1753': 'The Windows "Base Filtering Engine" service is off. Turn it on in Services and try again.',
+  'engineCode.2150760458':
+    'The WinDivert driver is stuck and could not be reloaded. Close any other program that uses WinDivert (GoodbyeDPI, zapret); if that does not help, restart the computer.',
   'engineCode.9001': 'The engine could not read its settings. Turn it off and on again.',
   'engineCode.9002': 'The WinDivert library could not be loaded. Reinstall Robz DPI.',
   'engineCode.9003': 'The engine could not prepare its filter. Share the log on GitHub and we will fix it.',

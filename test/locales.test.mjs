@@ -69,7 +69,8 @@ test('çalışma anında kurulan anahtarlar sözlükte var', () => {
     ...['nothing-selected', 'bad-dns', 'empty-strategy', 'bad-strategy'].map((code) => `problem.${code}`),
     ...['home', 'settings'].map((tab) => `tab.${tab}`),
     // Motorun çıkış kodları: WinDivert'in bilinen hataları ve engine/common.rs'teki EXIT_* sabitleri.
-    ...[2, 5, 577, 654, 1275, 1753, 9001, 9002, 9003, 9004, 9005].map((code) => `engineCode.${code}`),
+    // 2150760458 (0x8032000A): sürücü yeniden yüklendiği halde açılamadı (engine/service.rs, open_filter).
+    ...[2, 5, 577, 654, 1275, 1753, 2150760458, 9001, 9002, 9003, 9004, 9005].map((code) => `engineCode.${code}`),
   ];
   assert.deepEqual(dynamic.filter((key) => !(key in tr)), []);
 });

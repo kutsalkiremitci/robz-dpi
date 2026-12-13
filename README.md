@@ -261,7 +261,11 @@ Böyle bir uyarıyla karşılaşırsanız:
    karşılaştırınız. Pakete giren WinDivert dosyaları resmi sürümdür; SHA-256 özetleri
    [`engine.lock.json`](engine.lock.json) dosyasında sabittir ve hem derlemede hem kurulumda doğrulanır.
 2. **İstisna tanımlayınız.** Antivirüs yazılımınızda `C:\Program Files\RobzDPI` klasörünü ve uygulamanın kurulu
-   olduğu `%LOCALAPPDATA%\Robz DPI` klasörünü istisnalara ekleyiniz.
+   olduğu `%LOCALAPPDATA%\Robz DPI` klasörünü istisnalara ekleyiniz. Kaspersky uyarıyı bu klasörler yerine
+   `C:\Windows\SystemTemp\UDD….tmp` (eski Windows sürümlerinde `C:\Windows\Temp\UDD….tmp`) gibi geçici bir dosya
+   adıyla gösterebilir. Bu dosyayı Robz DPI oluşturmaz; sürücü yüklenirken tarama için alınan kopyasıdır ve klasör
+   istisnaları onu kapsamaz. Uyarının yinelenmemesi için istisnayı nesne adıyla (`RiskTool.Multi.WinDivert.gen`)
+   tanımlayınız.
 3. **Karantinaya alınan dosyaları geri yükleyiniz.** Dosyalar silindiyse Robz DPI'ı kaldırıp yeniden kurunuz.
 4. **Engelleme sürüyorsa** Robz DPI o güvenlik yazılımıyla birlikte kullanılamaz.
 
@@ -294,6 +298,8 @@ Nedeni uyarının altında yazar. En sık görülenler:
 - **Uyumsuz bir WinDivert sürümü yüklü:** onu kullanan programı (eski bir GoodbyeDPI, zapret) kapatıp bilgisayarı
   yeniden başlatınız.
 - **Windows sürücünün imzasını kabul etmedi:** Windows'u güncelleyiniz.
+- **WinDivert sürücüsü takılı kaldı (ayrıntı 2150760458):** 0.6.1 ve sonrası sürücüyü kendiliğinden yeniden yükler.
+  Uyarı sürüyorsa WinDivert kullanan diğer programları kapatınız; düzelmezse bilgisayarı yeniden başlatınız.
 
 </details>
 

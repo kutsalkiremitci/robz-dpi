@@ -2,6 +2,18 @@
 
 Her başlık bir sürümdür; sürüm iş akışı GitHub'daki sürüm notunu buradan alır.
 
+## 0.6.1
+
+Takılı kalan WinDivert sürücüsü için onarım.
+
+- **"Motor başlatılamadı (Ayrıntı: 2150760458)" hatası:** WinDivert sürücüsü Windows'un ağ süzme katmanında
+  (WFP) takılı kaldığında motor, bilgisayar yeniden başlatılana kadar açılamıyordu. Motor artık bu durumda sürücüyü
+  kendisi durdurup yeniden yükler ve yeniden dener. Sürücüyü başka bir DPI aracı kullanıyorsa dokunmaz.
+- Başlatma başarısız olduğunda uyarı artık hemen gösterilir (eskiden 10 saniye beklenirdi); bu hata kodunun
+  açıklaması uyarının altında yazar.
+- README: Kaspersky'nin `C:\Windows\SystemTemp\UDD….tmp` adıyla gösterdiği uyarının ne olduğu ve istisnanın nasıl
+  tanımlanacağı eklendi.
+
 ## 0.6.0
 
 Linux'ta tek adımda kaldırma.

@@ -263,7 +263,11 @@ If you see such a warning:
    `SHA256SUMS.txt`. The bundled WinDivert files are the official release; their SHA-256 digests are pinned in
    [`engine.lock.json`](engine.lock.json) and checked both at build time and at install time.
 2. **Add an exclusion.** In your antivirus, exclude the `C:\Program Files\RobzDPI` folder and the folder where the
-   app is installed, `%LOCALAPPDATA%\Robz DPI`.
+   app is installed, `%LOCALAPPDATA%\Robz DPI`. Kaspersky may report the detection under a temporary file name such
+   as `C:\Windows\SystemTemp\UDD….tmp` (`C:\Windows\Temp\UDD….tmp` on older Windows versions) instead of these
+   folders. Robz DPI does not create that file; it is a copy of the driver taken for scanning while the driver loads,
+   and folder exclusions do not cover it. To stop the warning from recurring, define the exclusion by object name
+   (`RiskTool.Multi.WinDivert.gen`).
 3. **Restore quarantined files.** If the files were deleted, uninstall Robz DPI and install it again.
 4. **If blocking continues,** Robz DPI cannot be used together with that security product.
 
@@ -295,6 +299,8 @@ The reason is written under the notice. The most common ones:
 - **An incompatible WinDivert version is loaded:** close the program that uses it (an old GoodbyeDPI, zapret) and
   restart the computer.
 - **Windows did not accept the driver's signature:** update Windows.
+- **The WinDivert driver is stuck (detail 2150760458):** version 0.6.1 and later reload the driver automatically. If
+  the notice persists, close other programs that use WinDivert; if that does not help, restart the computer.
 
 </details>
 

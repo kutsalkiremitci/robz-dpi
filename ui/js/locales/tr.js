@@ -261,6 +261,8 @@ export default {
   'engineCode.654': "Bilgisayarda WinDivert'in uyumsuz bir sürümü yüklü. Onu kullanan programı kapatıp bilgisayarı yeniden başlat.",
   'engineCode.1275': 'Bir güvenlik yazılımı sürücüyü engelledi. Antivirüsünde Robz DPI için istisna tanımla.',
   'engineCode.1753': 'Windows\'un "Base Filtering Engine" servisi kapalı. Servislerden açıp yeniden dene.',
+  'engineCode.2150760458':
+    'WinDivert sürücüsü takılı kaldı ve yeniden yüklenemedi. WinDivert kullanan başka bir program (GoodbyeDPI, zapret) açıksa kapat; düzelmezse bilgisayarı yeniden başlat.',
   'engineCode.9001': 'Motor ayarlarını okuyamadı. Kapatıp yeniden aç.',
   'engineCode.9002': "WinDivert kitaplığı yüklenemedi. Robz DPI'ı yeniden kur.",
   'engineCode.9003': "Motor süzgecini hazırlayamadı. Günlüğü GitHub'da paylaşırsan düzeltiriz.",
