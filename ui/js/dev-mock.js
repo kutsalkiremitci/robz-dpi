@@ -55,7 +55,7 @@ const settings = {
   onboarded: !query.has('wizard'),
   scope: 'selected',
   services: ['discord', 'roblox'],
-  customDomains: query.has('sites') ? ['violabot.com', 'example.org'] : [],
+  customDomains: query.has('sites') ? ['blog.example', 'example.org'] : [],
   disabledDomains: query.has('sites') ? ['example.org'] : [],
   excludedDomains: query.has('sites') ? ['online.bank.example', 'kampus.edu.tr'] : [],
   method: 'm1',
